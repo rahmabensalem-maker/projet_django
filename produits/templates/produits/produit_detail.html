@@ -1,0 +1,69 @@
+{% extends 'produits/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Ajouter un produit</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Nom du produit -->
+                    <div class="mb-3">
+                        <label class="form-label">Nom du produit</label>
+                        <input type="text" name="nom" class="form-control" placeholder="Ex: Shampooing" required>
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="mb-3">
+                        <label class="form-label">Catégorie</label>
+                        <input type="text" name="categorie" class="form-control" placeholder="Ex: Cosmétique" required>
+                    </div>
+
+                    <!-- Code à barre -->
+                    <div class="mb-3">
+                        <label class="form-label">Code à barre</label>
+                        <input type="text" name="code_barre" class="form-control" placeholder="Ex: 1234567890" required>
+                    </div>
+
+                    <!-- Désignation -->
+                    <div class="mb-3">
+                        <label class="form-label">Désignation</label>
+                        <textarea name="designation" class="form-control" rows="3" placeholder="Description du produit..." required></textarea>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="mb-3">
+                        <label class="form-label">Image du produit</label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <!-- Boutons -->
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <a href="{% url 'produits:list' %}" class="btn btn-outline-secondary">
+                            Annuler
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                             Enregistrer
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}
